@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Report Management System</title>  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#f4f4f4;
+    }
+
+    header{
+      background:#003366;
+      color:white;
+      padding:20px;
+      text-align:center;
+    }
+
+    .container{
+      width:90%;
+      max-width:1100px;
+      margin:30px auto;
+    }
+
+    .card{
+      background:white;
+      padding:25px;
+      border-radius:10px;
+      margin-bottom:25px;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    h2{
+      margin-bottom:15px;
+      color:#003366;
+    }
+
+    input,
+    select,
+    textarea{
+      width:100%;
+      padding:12px;
+      margin-top:10px;
+      margin-bottom:15px;
+      border:1px solid #ccc;
+      border-radius:5px;
+    }
+
+    button{
+      background:#003366;
+      color:white;
+      border:none;
+      padding:12px 20px;
+      border-radius:5px;
+      cursor:pointer;
+    }
+
+    button:hover{
+      background:#0055aa;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:20px;
+    }
+
+    table, th, td{
+      border:1px solid #ccc;
+    }
+
+    th, td{
+      padding:12px;
+      text-align:center;
+    }
+
+    th{
+      background:#003366;
+      color:white;
+    }
+
+    .dashboard{
+      display:none;
+    }
+
+    .nav{
+      display:flex;
+      gap:10px;
+      margin-bottom:20px;
+      flex-wrap:wrap;
+    }
+
+    .status{
+      padding:5px 10px;
+      border-radius:5px;
+      color:white;
+      font-size:14px;
+    }
+
+    .pending{
+      background:orange;
+    }
+
+    .approved{
+      background:green;
+    }
+  </style></head>
+<body>  <header>
+    <h1>School Report Management System</h1>
+    <p>Admin and Teachers Portal</p>
+  </header>  <div class="container"><!-- LOGIN SECTION -->
+<div class="card" id="loginSection">
+  <h2>Login</h2>
+
+  <label>Email</label>
+  <input type="email" placeholder="Enter your email">
+
+  <label>Password</label>
+  <input type="password" placeholder="Enter your password">
+
+  <label>Select Role</label>
+  <select id="roleSelect">
+    <option value="">Choose Role</option>
+    <option value="admin">Admin</option>
+    <option value="teacher">Teacher</option>
+  </select>
+
+  <button onclick="login()">Login</button>
+</div>
+
+
+<!-- ADMIN DASHBOARD -->
+<div class="dashboard" id="adminDashboard">
+
+  <div class="card">
+    <h2>Admin Dashboard</h2>
+
+    <div class="nav">
+      <button>Upload Template</button>
+      <button>Manage Teachers</button>
+      <button>Manage Students</button>
+      <button>Download Reports</button>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+
+  <!-- TEMPLATE UPLOAD -->
+  <div class="card">
+    <h2>Upload Report Card Template</h2>
+
+    <input type="file">
+
+    <button>Upload Template</button>
+  </div>
+
+
+  <!-- REVIEW RESULTS -->
+  <div class="card">
+    <h2>Submitted Results</h2>
+
+    <table>
+      <tr>
+        <th>Student</th>
+        <th>Class</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+
+      <tr>
+        <td>John Doe</td>
+        <td>JSS 1A</td>
+        <td>
+          <span class="status pending">Pending</span>
+        </td>
+        <td>
+          <button>Approve</button>
+        </td>
+      </tr>
+
+      <tr>
+        <td>Mary James</td>
+        <td>JSS 2B</td>
+        <td>
+          <span class="status approved">Approved</span>
+        </td>
+        <td>
+          <button>Download PDF</button>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+</div>
+
+
+<!-- TEACHER DASHBOARD -->
+<div class="dashboard" id="teacherDashboard">
+
+  <div class="card">
+    <h2>Teacher Dashboard</h2>
+
+    <div class="nav">
+      <button>Assigned Students</button>
+      <button>Save Draft</button>
+      <button>Submit Results</button>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+
+  <!-- RESULT ENTRY FORM -->
+  <div class="card">
+    <h2>Enter Student Results</h2>
+
+    <label>Student Name</label>
+    <input type="text" placeholder="Enter student name">
+
+    <label>Class</label>
+    <input type="text" placeholder="Enter class">
+
+    <table>
+      <tr>
+        <th>Subject</th>
+        <th>Score</th>
+        <th>Grade</th>
+      </tr>
+
+      <tr>
+        <td>Mathematics</td>
+        <td><input type="number"></td>
+        <td><input type="text"></td>
+      </tr>
+
+      <tr>
+        <td>English</td>
+        <td><input type="number"></td>
+        <td><input type="text"></td>
+      </tr>
+
+      <tr>
+        <td>Biology</td>
+        <td><input type="number"></td>
+        <td><input type="text"></td>
+      </tr>
+    </table>
+
+    <label>Teacher's Comment</label>
+    <textarea rows="5" placeholder="Write comment here"></textarea>
+
+    <button>Save Draft</button>
+    <button>Submit Result</button>
+  </div>
+
+</div>
+
+  </div>  <script>
+
+    function login(){
+      let role = document.getElementById("roleSelect").value;
+
+      document.getElementById("loginSection").style.display = "none";
+
+      if(role === "admin"){
+        document.getElementById("adminDashboard").style.display = "block";
+      }
+
+      else if(role === "teacher"){
+        document.getElementById("teacherDashboard").style.display = "block";
+      }
+
+      else{
+        alert("Please select a role");
+        document.getElementById("loginSection").style.display = "block";
+      }
+    }
+
+
+    function logout(){
+      document.getElementById("adminDashboard").style.display = "none";
+      document.getElementById("teacherDashboard").style.display = "none";
+      document.getElementById("loginSection").style.display = "block";
+    }
+
+  </script></body>
+</html>
